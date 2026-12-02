@@ -277,6 +277,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             min-height: 650px;
             height: auto;
             position: relative;
+            display: grid;
             transform-style: preserve-3d;
             transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
@@ -287,7 +288,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }
         
         .card-face {
-            position: absolute;
+            grid-area: 1 / 1;
+            position: relative;
             width: 100%;
             min-height: 650px;
             height: auto;
@@ -318,6 +320,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             padding: 55px 40px 40px 40px;
         }
         
+        /* The card takes the height of the face on show. The back collapses only
+           once the flip back passes halfway, when it is already hidden. */
+        .flashcard:not(.flipped) .card-back {
+            max-height: 650px;
+            overflow: hidden;
+            transition: max-height 0s linear 0.35s;
+        }
+
+        .flashcard.flipped .card-back {
+            max-height: 20000px;
+            transition: max-height 0s linear 0s;
+        }
+
         body.dark-mode .card-back {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
         }
@@ -475,11 +490,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             }
             
             .flashcard {
-                height: 580px;
+                min-height: 580px;
             }
             
             .card-face {
                 padding: 25px;
+            }
+
+            /* Keep the section badge clear of the text on small screens */
+            .card-back {
+                padding-top: 64px;
+            }
+
+            .theme-badge {
+                white-space: nowrap;
             }
             
             .header h1 {
@@ -514,7 +538,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         
         @media (max-width: 480px) {
             .flashcard {
-                height: 520px;
+                min-height: 520px;
             }
             
             .card-front h2 {
@@ -1036,13 +1060,38 @@ const CARDS = [
                         "Text understanding and generation",
                         "Language translation",
                         "Sentiment analysis",
-                        "Context-aware processing"
+                        "Context-aware processing",
+                        "Two halves: natural language understanding (NLU) reads and interprets; natural language generation (NLG) writes",
+                        "Models infer meaning from patterns in language rather than understanding it as people do"
                 ],
                 "examples": [
                         "Chatbots and virtual assistants",
                         "Machine translation (Google Translate)",
                         "Text summarization",
                         "Speech recognition"
+                ]
+        },
+        {
+                "theme": "language",
+                "themeColor": "linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%)",
+                "themeName": "Language AI",
+                "icon": "🧩🔤",
+                "title": "The Classic NLP Pipeline",
+                "subtitle": "From Raw Text to Structured Meaning",
+                "definition": "The traditional sequence of steps that turns raw text into something a machine can work with: clean and normalise it, analyse its grammar, extract its meaning, then infer its intent. Each stage builds on the last. Modern large language models skip most hand-built stages and learn them internally, but the pipeline still explains what any language system must do, and where errors and bias can enter.",
+                "characteristics": [
+                        "Preprocessing: tokenisation, lowercasing, stopword removal, stemming or lemmatisation",
+                        "Syntax: part-of-speech tagging and parsing (who did what to whom)",
+                        "Semantics: named entity recognition and word-sense disambiguation (a river bank or a high-street bank)",
+                        "Pragmatics: intent and sentiment, meaning what the writer means rather than just what they say",
+                        "Simplifying has costs: stock stopword lists can drop \"not\", and lowercasing removes capitals that entity recognition relies on"
+                ],
+                "examples": [
+                        "Stemming cuts suffixes (\"studies\" → \"studi\"); lemmatisation uses a dictionary (\"better\" → \"good\")",
+                        "\"The treatment was not effective\" reversing its meaning once \"not\" is removed as a stopword",
+                        "Classic toolkits: NLTK and spaCy",
+                        "Modern models use subword tokens (byte-pair encoding) and keep the full text",
+                        "Customer-service triage: intent recognition routing messages to the right team"
                 ]
         },
         {
@@ -1058,7 +1107,8 @@ const CARDS = [
                         "Embeddings map to dense vector space",
                         "Similar words have similar vectors",
                         "Foundation for all neural NLP",
-                        "Tokenizer design carries a fairness dimension: non-Latin scripts often cost more tokens per sentence (the 'token penalty')"
+                        "Tokenizer design carries a fairness dimension: non-Latin scripts often cost more tokens per sentence (the 'token penalty')",
+                        "Classic pipelines split text into whole words; modern models use subword tokens, building rare words from common pieces"
                 ],
                 "examples": [
                         "Word2Vec (skip-gram, CBOW)",
@@ -1143,7 +1193,8 @@ const CARDS = [
                         "Sequence labeling task",
                         "Multi-class classification per token",
                         "Context-dependent",
-                        "Used for information extraction"
+                        "Used for information extraction",
+                        "Doubles as a privacy control: detecting and redacting names before text goes to an external AI service"
                 ],
                 "examples": [
                         "Person names (Barack Obama)",
@@ -1319,6 +1370,29 @@ const CARDS = [
                         "DALL-E 2 and 3",
                         "Midjourney",
                         "Image editing and inpainting"
+                ]
+        },
+        {
+                "theme": "vision",
+                "themeColor": "linear-gradient(135deg, #38ef7d 0%, #11998e 100%)",
+                "themeName": "Vision & Media AI",
+                "icon": "🎭🎞️",
+                "title": "Deepfakes & Synthetic Media",
+                "subtitle": "Seeing Is No Longer Believing",
+                "definition": "Images, video, audio or text generated or manipulated by AI to show real people saying or doing things they never did. Generative models have made convincing fakes cheap and accessible to anyone, turning a specialist craft into a consumer feature. The harms range from fraud and disinformation to non-consensual intimate imagery and sextortion. The same tools also power legitimate dubbing, accessibility and film.",
+                "characteristics": [
+                        "Built with GANs, autoencoder face-swaps, diffusion models and voice cloning",
+                        "The term emerged in 2017, from an online forum user who called himself \"deepfakes\"",
+                        "Dual use: the same techniques serve film, translation, satire and accessibility",
+                        "Detection is an arms race: detectors trained on one generator often fail on the next",
+                        "The \"liar's dividend\": as fakes spread, genuine evidence can be dismissed as fake"
+                ],
+                "examples": [
+                        "Arup (2024): about US$25m transferred after a video call with deepfaked colleagues",
+                        "Voice-clone scams impersonating relatives or executives",
+                        "UK DUAA 2025 s.138: creating or requesting a non-consensual intimate deepfake, an offence since February 2026",
+                        "EU AI Act Article 50: deployers must disclose deepfakes they publish",
+                        "Legitimate use: AI dubbing that matches an actor's lip movements across languages"
                 ]
         },
         {
@@ -1701,6 +1775,29 @@ const CARDS = [
                         "Time-based split for time series",
                         "K-fold cross-validation",
                         "Holdout validation"
+                ]
+        },
+        {
+                "theme": "training",
+                "themeColor": "linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%)",
+                "themeName": "Data & Training",
+                "icon": "🔐🤝",
+                "title": "Privacy-Preserving ML",
+                "subtitle": "Learning From Data Without Exposing It",
+                "definition": "Techniques that let models learn from sensitive data while limiting what can be learned about any individual. Federated learning keeps data where it is and shares only model updates. Differential privacy adds calibrated noise so that no single person's presence measurably changes the result. They matter wherever data is personal, regulated, or held by organisations that can't pool it.",
+                "characteristics": [
+                        "Federated learning: devices or organisations train locally; only model updates are combined centrally",
+                        "Differential privacy: a mathematical limit on how much any one record can affect an output, set by a \"privacy budget\"",
+                        "The trade-off: stronger privacy means more noise and lower accuracy",
+                        "Not a complete shield: model updates can still leak information without added safeguards",
+                        "Related techniques: secure multi-party computation, homomorphic encryption and synthetic data"
+                ],
+                "examples": [
+                        "McMahan et al. (2017): the paper that introduced federated learning at Google",
+                        "Google's Gboard keyboard: next-word prediction trained on phones without uploading what people type",
+                        "The 2020 US Census: differential privacy protecting published statistics",
+                        "Apple: differential privacy when collecting usage statistics from devices",
+                        "Hospitals training one shared model across sites without moving patient records"
                 ]
         },
         {
@@ -2200,7 +2297,8 @@ const CARDS = [
                         "Concept drift: the pattern's meaning changes, so what predicted fraud last year may not this year",
                         "Sudden drift (a pandemic, a policy change) versus gradual drift (slowly changing behaviour)",
                         "Detection: monitor input statistics, prediction patterns and live accuracy against fresh outcomes",
-                        "Response: scheduled retraining, drift-triggered retraining, or a fallback to human decisions"
+                        "Response: scheduled retraining, drift-triggered retraining, or a fallback to human decisions",
+                        "Out-of-distribution inputs: cases unlike anything seen in training, where models can fail confidently; route them to a person"
                 ],
                 "examples": [
                         "COVID-19 (2020) breaking demand-forecasting and credit models trained on pre-pandemic behaviour",
@@ -2437,7 +2535,8 @@ const CARDS = [
                         "Recall: coverage of actual positives",
                         "Trade-off between the two",
                         "F1-score combines both harmonically",
-                        "Base rates matter: when the target is rare, even an accurate model's flags are mostly false positives"
+                        "Base rates matter: when the target is rare, even an accurate model's flags are mostly false positives",
+                        "Targeting vocabulary: leakage (support reaching those not eligible) and undercoverage (eligible people missed)"
                 ],
                 "examples": [
                         "Information retrieval systems",
@@ -2644,7 +2743,8 @@ const CARDS = [
                         "Can occur from training data gaps or model limitations",
                         "More frequent when model lacks knowledge or is uncertain",
                         "Major barrier to trust in AI-generated content",
-                        "Requires multiple strategies to mitigate effectively"
+                        "Requires multiple strategies to mitigate effectively",
+                        "Grounding: requiring answers to cite passages from supplied sources, and checking those passages exist"
                 ],
                 "examples": [
                         "RAG (Retrieval-Augmented Generation) for grounding in facts",
@@ -2882,7 +2982,7 @@ const CARDS = [
                         "EMA requirements for AI drug discovery",
                         "NICE HTA evidence standards",
                         "EU AI Act high-risk classification",
-                        "ISO 27001 AI governance frameworks",
+                        "ISO/IEC 42001 (2023): the first certifiable AI management system standard",
                         "EU AI Act Digital Omnibus (2026): high-risk duties deferred to December 2027"
                 ]
         },
@@ -3650,6 +3750,52 @@ const CARDS = [
                 "theme": "governance",
                 "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
                 "themeName": "AI in Society & Governance",
+                "icon": "🔁🏷️",
+                "title": "Feedback Loops & Label Bias",
+                "subtitle": "When Yesterday's Decisions Become Tomorrow's Truth",
+                "definition": "Many decision models learn from labels created by past human decisions (who was refused, arrested or flagged) rather than from the true outcome. A model trained on those labels reproduces the old decisions at speed. When its outputs drive new decisions that become the next labels, the pattern reinforces itself. Meanwhile, the people the old process never examined produce no labels at all, so its blind spots stay invisible.",
+                "characteristics": [
+                        "Label bias: the target is a stand-in for the true outcome (a refusal, an arrest, a cost) rather than the outcome itself",
+                        "Selective labels: outcomes are observed only for cases the existing process chose to examine",
+                        "The loop: flag → more scrutiny of that group → more recorded findings → retraining → more flags",
+                        "High accuracy can mean agreement with past decisions, not correctness: faster old judgement, not new intelligence",
+                        "Breaking the loop: independent random samples, labels audited before retraining, and monitoring of who gets flagged"
+                ],
+                "examples": [
+                        "Obermeyer et al. (2019): healthcare cost used as a label for need understated Black patients' illness",
+                        "Lakkaraju et al. (2017): the selective labels problem, formalised using judges' bail decisions",
+                        "Predictive policing: patrols sent where crime was recorded, which records more crime there",
+                        "Welfare-fraud models trained on past refusals rather than proven fraud",
+                        "Random control samples: checking a slice of the unflagged population to reveal what the model misses"
+                ]
+        },
+        {
+                "theme": "governance",
+                "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
+                "themeName": "AI in Society & Governance",
+                "icon": "🎯🐍",
+                "title": "Proxy Metrics & Goodhart's Law",
+                "subtitle": "When a Measure Becomes a Target",
+                "definition": "AI systems optimise what can be measured, which is rarely exactly what matters. A proxy metric stands in for the real goal: clicks for satisfaction, cost for need, test scores for learning. Once the proxy becomes a target, people and systems learn to move the number without moving the goal, and the metric stops telling you what it used to.",
+                "characteristics": [
+                        "Origin: economist Charles Goodhart (1975); best known in anthropologist Marilyn Strathern's phrasing (1997)",
+                        "Specification gaming: an optimiser scores highly in ways its designers never intended",
+                        "Human gaming: people being measured adapt their behaviour to the metric",
+                        "Goal displacement: organisations start serving the number rather than the purpose",
+                        "Defences: several metrics, measures kept out of targets, and periodic checks against the real outcome"
+                ],
+                "examples": [
+                        "The cobra effect: an often-told story of a bounty on dead cobras that led to cobra farming",
+                        "Reward hacking: reinforcement-learning agents exploiting loopholes in their reward function",
+                        "Engagement-ranked feeds rewarding outrage because it holds attention",
+                        "Benchmark scores rising while real-world performance stalls: models tuned to the test",
+                        "Service targets met on paper while outcomes for people worsen"
+                ]
+        },
+        {
+                "theme": "governance",
+                "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
+                "themeName": "AI in Society & Governance",
                 "icon": "🙈✅",
                 "title": "Automation Bias",
                 "subtitle": "Trusting the Machine Over Your Own Judgement",
@@ -3659,7 +3805,8 @@ const CARDS = [
                         "Automation complacency: vigilance declines when monitoring a system that is usually right",
                         "Worse under time pressure, high workload, and when the system appears confident",
                         "Research suggests people may follow algorithmic advice more readily when it confirms their existing expectations",
-                        "The link to bias: algorithmic bias is what a rubber-stamping reviewer fails to catch"
+                        "The link to bias: algorithmic bias is what a rubber-stamping reviewer fails to catch",
+                        "Alert fatigue: when most alerts are false alarms, reviewers start dismissing them, including the real ones"
                 ],
                 "examples": [
                         "Skitka, Mosier & Burdick (1999): the classic studies of commission and omission errors",
@@ -3689,7 +3836,8 @@ const CARDS = [
                         "ICO guidance: token human involvement does not count as meaningful review",
                         "EU AI Act human-oversight requirements for high-risk systems",
                         "RLHF: humans in the loop during training rather than at decision time",
-                        "The Agent Swarm contrast: swarms move human judgement to constraints and audit rather than removing it"
+                        "The Agent Swarm contrast: swarms move human judgement to constraints and audit rather than removing it",
+                        "Parasuraman, Sheridan & Wickens (2000): automation can be set at different levels for information gathering, analysis, decision and action; automate the analysis, keep the decision"
                 ]
         },
         {
@@ -3736,6 +3884,29 @@ const CARDS = [
                         "EU AI Act conformity assessment for high-risk systems",
                         "Model cards documenting tested performance and known limitations",
                         "Whittlestone & Clarke (2022): no proven effective methods yet exist for assuring most AI systems"
+                ]
+        },
+        {
+                "theme": "governance",
+                "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
+                "themeName": "AI in Society & Governance",
+                "icon": "🔏🖼️",
+                "title": "Content Provenance & Watermarking",
+                "subtitle": "Proving Where Content Came From",
+                "definition": "Two complementary ways to tell real content from synthetic. Watermarking embeds a hidden, machine-detectable signal in AI output when it is created. Provenance attaches a signed record of where content came from and how it was edited, so authentic media can prove its origin. Neither is a complete defence: watermarks can be degraded or removed, and provenance helps only when the record travels with the content.",
+                "characteristics": [
+                        "Watermarks mark the synthetic; provenance certifies the authentic. They complement each other rather than compete",
+                        "C2PA Content Credentials: a cryptographically signed edit history, like a nutrition label for media",
+                        "Invisible watermarks survive some cropping and compression, but heavy editing or regeneration can weaken them",
+                        "Metadata labels are easily lost through screenshots and re-uploads",
+                        "Works at scale only when generators, platforms and viewers share a standard"
+                ],
+                "examples": [
+                        "C2PA, founded in 2021 by Adobe, Arm, BBC, Intel, Microsoft and Truepic",
+                        "Google DeepMind's SynthID watermarking output from Google's models",
+                        "Camera makers (Leica, Sony, Nikon) adding Content Credentials at the moment of capture",
+                        "EU AI Act Art. 50(2): machine-readable marking of AI output; systems already on the market had until 2 December 2026",
+                        "Platforms labelling AI-generated uploads by reading embedded credentials"
                 ]
         },
         {
