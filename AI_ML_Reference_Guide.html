@@ -265,6 +265,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .theme-transformer { background: linear-gradient(135deg, #E8471A 0%, #F5A623 100%); }
         .theme-hardware { background: linear-gradient(135deg, #232526 0%, #414345 100%); }
         .theme-governance { background: linear-gradient(135deg, #7F5539 0%, #C9A66B 100%); }
+        .theme-policy { background: linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%); }
         
         .flashcard-container {
             perspective: 1500px;
@@ -1804,6 +1805,31 @@ const CARDS = [
                 "theme": "training",
                 "themeColor": "linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%)",
                 "themeName": "Data & Training",
+                "icon": "🗃️🤲",
+                "title": "Data Governance Models",
+                "subtitle": "Who Decides How Data Is Used?",
+                "definition": "Institutional arrangements for deciding how data is collected, shared and used, and on whose behalf. They sit between \"the company owns it\" and \"the individual consents to everything\", giving groups a real say. Privacy-preserving techniques protect data technically; these models decide who controls it.",
+                "characteristics": [
+                        "Data trusts: independent trustees manage data for a group, with a legal duty to act in its interest",
+                        "Data cooperatives: members pool their data and share control and benefits",
+                        "Data fiduciaries: organisations holding data owe duties of care and loyalty to the people it describes",
+                        "Data altruism: voluntary sharing of data for public-interest purposes",
+                        "Indigenous data sovereignty: a community's right to govern data about its people, lands and knowledge",
+                        "Data intermediaries: neutral bodies that broker sharing without exploiting the data themselves"
+                ],
+                "examples": [
+                        "Hall & Pesenti (2017): recommended data trusts to enable trusted data sharing",
+                        "The EU Data Governance Act (Regulation 2022/868): rules for data intermediaries and data altruism organisations, applying from September 2023",
+                        "The CARE Principles for Indigenous Data Governance (2019): collective benefit, authority to control, responsibility, ethics",
+                        "Te Mana Raraunga: the Māori Data Sovereignty Network in Aotearoa New Zealand",
+                        "MIDATA (Switzerland): a cooperative whose members control how their health data is used",
+                        "India's Digital Personal Data Protection Act (2023): organisations that process personal data are \"data fiduciaries\""
+                ]
+        },
+        {
+                "theme": "training",
+                "themeColor": "linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%)",
+                "themeName": "Data & Training",
                 "icon": "🧱🔗",
                 "title": "Layers & Neurons",
                 "subtitle": "Network Architecture Components",
@@ -2627,7 +2653,8 @@ const CARDS = [
                         "Maintains context and memory across interactions",
                         "Reasons about actions and their consequences",
                         "Can self-critique and refine approaches iteratively",
-                        "Long-horizon reasoning: pursuing goals across hundreds of intermediate steps with self-correction"
+                        "Long-horizon reasoning: pursuing goals across hundreds of intermediate steps with self-correction",
+                        "Builds on multi-agent systems research dating to the 1990s, so some \"new\" agent risks already have established methods"
                 ],
                 "examples": [
                         "AutoGPT (autonomous task completion)",
@@ -3300,14 +3327,16 @@ const CARDS = [
                         "TSMC concentration in Taiwan creates single-point-of-failure risk for global AI supply",
                         "ASML EUV monopoly means advanced chip fabrication depends on one Dutch company",
                         "Sovereign compute programmes (UK, EU, UAE) building independent AI infrastructure",
-                        "CHIPS Acts (US, EU) investing $100B+ to reshore semiconductor fabrication"
+                        "CHIPS Acts (US, EU) investing $100B+ to reshore semiconductor fabrication",
+                        "Competition runs layer by layer across the stack (chips, cloud, models, applications), not as a single race"
                 ],
                 "examples": [
                         "US restricting export of H100 GPUs to China, driving Huawei Ascend development",
                         "UAE acquiring H100 clusters — raising concerns about re-export to restricted parties",
                         "UK AIRDS programme and £1.5B compute investment announced in 2024 AI Opportunities Action Plan",
                         "TSMC Arizona fab construction — US attempt to reduce Taiwan fabrication dependency",
-                        "Fable 5 (June 2026) government directive reflecting AI infrastructure as national security issue"
+                        "Fable 5 (June 2026) government directive reflecting AI infrastructure as national security issue",
+                        "December 2025: the US allowed H200 sales to approved Chinese buyers in return for a 25% fee, while keeping Blackwell restricted"
                 ]
         },
         {
@@ -3703,7 +3732,7 @@ const CARDS = [
         {
                 "theme": "governance",
                 "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
-                "themeName": "AI in Society & Governance",
+                "themeName": "AI in Society",
                 "icon": "🗂️⚙️",
                 "title": "Automated Decision-Making (ADM)",
                 "subtitle": "When the System Decides",
@@ -3726,7 +3755,31 @@ const CARDS = [
         {
                 "theme": "governance",
                 "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
-                "themeName": "AI in Society & Governance",
+                "themeName": "AI in Society",
+                "icon": "🦾💼",
+                "title": "AI, Automation & Work",
+                "subtitle": "Tasks, Not Jobs",
+                "definition": "AI changes work task by task rather than job by job. It can automate some tasks, augment others and create new ones. Which of these happens depends on how organisations deploy it, not on the technology alone. The strongest evidence so far concerns earlier automation, which widened wage inequality by displacing workers from routine tasks.",
+                "characteristics": [
+                        "The task-based view: a job is a bundle of tasks, and automation removes some while changing others",
+                        "Automation, augmentation and creation: the same tool can replace a role, raise its productivity or create new work",
+                        "Exposure is not displacement: a task an AI can do is not a job that disappears",
+                        "Generative AI reaches cognitive, non-routine tasks that earlier automation could not",
+                        "Who captures the gains (workers, firms or consumers) is an organisational and policy choice",
+                        "The expertise pipeline: automating junior work can remove the route by which people become experts"
+                ],
+                "examples": [
+                        "Autor, Levy & Murnane (2003): the routine-task model of how computers changed demand for skills",
+                        "Acemoglu & Restrepo (2022, Econometrica): automation of routine tasks linked to 50–70% of the change in the US wage structure over four decades",
+                        "Frey & Osborne (2017): an estimate that 47% of US jobs were at high risk, widely debated since",
+                        "Eloundou et al. (2024, Science): about 80% of US workers have at least 10% of their tasks exposed to LLMs",
+                        "Brynjolfsson, Li & Raymond (2025): an AI assistant raised customer-support productivity by about 14%, most for the least experienced staff"
+                ]
+        },
+        {
+                "theme": "governance",
+                "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
+                "themeName": "AI in Society",
                 "icon": "⚖️🧮",
                 "title": "Algorithmic Bias & Fairness",
                 "subtitle": "When Models Learn Our Inequalities",
@@ -3749,7 +3802,7 @@ const CARDS = [
         {
                 "theme": "governance",
                 "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
-                "themeName": "AI in Society & Governance",
+                "themeName": "AI in Society",
                 "icon": "🔁🏷️",
                 "title": "Feedback Loops & Label Bias",
                 "subtitle": "When Yesterday's Decisions Become Tomorrow's Truth",
@@ -3772,7 +3825,7 @@ const CARDS = [
         {
                 "theme": "governance",
                 "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
-                "themeName": "AI in Society & Governance",
+                "themeName": "AI in Society",
                 "icon": "🎯🐍",
                 "title": "Proxy Metrics & Goodhart's Law",
                 "subtitle": "When a Measure Becomes a Target",
@@ -3795,7 +3848,7 @@ const CARDS = [
         {
                 "theme": "governance",
                 "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
-                "themeName": "AI in Society & Governance",
+                "themeName": "AI in Society",
                 "icon": "🙈✅",
                 "title": "Automation Bias",
                 "subtitle": "Trusting the Machine Over Your Own Judgement",
@@ -3819,7 +3872,7 @@ const CARDS = [
         {
                 "theme": "governance",
                 "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
-                "themeName": "AI in Society & Governance",
+                "themeName": "AI in Society",
                 "icon": "👤🔁",
                 "title": "Human-in-the-Loop (HITL)",
                 "subtitle": "Making Oversight Real",
@@ -3843,53 +3896,53 @@ const CARDS = [
         {
                 "theme": "governance",
                 "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
-                "themeName": "AI in Society & Governance",
-                "icon": "🧾🔍",
-                "title": "Algorithmic Accountability",
-                "subtitle": "Who Answers When the System Is Wrong?",
-                "definition": "The principle that someone identifiable must answer for an algorithmic system's decisions: able to explain them, justify them and put them right. It depends on clear ownership of each step, records detailed enough to reconstruct any decision, and a route for affected people to challenge outcomes. When responsibility is spread across vendors, developers and operators, it can vanish entirely.",
+                "themeName": "AI in Society",
+                "icon": "📱🧠",
+                "title": "AI Dependency & Loss of Agency",
+                "subtitle": "When the Assistant Thinks First",
+                "definition": "The risk that people come to rely on AI for judgement they would otherwise exercise themselves, so that skills, confidence and independent thinking weaken over time. Unlike a breach or an error, it produces no single incident to point at. The UN's AI advisory body named it as a societal harm that current governance, focused on risks to individuals, barely addresses.",
                 "characteristics": [
-                        "Named roles: a responsible owner at each stage — design, procurement, deployment, review",
-                        "Audit trails: logs sufficient to reconstruct and explain any individual decision afterwards",
-                        "Contestability: people can learn a decision was made, challenge it and get it reconsidered",
-                        "Moral crumple zone (Elish, 2019): blame tends to land on the nearest human operator, not the system's designers",
-                        "A tension to resolve explicitly: auditability needs data retained, while privacy wants it minimised"
+                        "Cognitive offloading: handing memory, calculation or reasoning to a tool, which helps until the skill fades",
+                        "Gradual and diffuse: harm builds across a population over years, with no incident to report",
+                        "Distinct from automation bias: that is one wrong decision; this is a weakening capacity to decide",
+                        "Deskilling: when AI does the routine work, people lose the practice through which judgement develops",
+                        "Hard to govern: most frameworks address harm to individuals from specific decisions, not shifts across a society"
                 ],
                 "examples": [
-                        "The UK Algorithmic Transparency Recording Standard: mandatory for central government departments since 2024",
-                        "The explainability test: could the responsible official justify this decision to a parliamentary committee?",
-                        "The Uber autonomous-vehicle fatality (2018): the backup safety driver faced criminal charges, the company did not",
-                        "Model cards and datasheets: standard documentation of a model's intended use, data and limits",
-                        "Aviation's blame history: automation praised for successes, human operators blamed for failures"
+                        "UN High-Level Advisory Body (2024): warns of loss of human agency as AI becomes a primary intermediary in daily life",
+                        "Risko & Gilbert (2016): the review that defined cognitive offloading",
+                        "Sparrow, Liu & Wegner (2011): the \"Google effect\" on what people remember",
+                        "Lee et al. (2025, CHI): knowledge workers more confident in generative AI reported using less critical thinking",
+                        "Junior professionals: concern that AI drafting removes the routine cases where judgement is learned"
                 ]
         },
         {
                 "theme": "governance",
                 "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
-                "themeName": "AI in Society & Governance",
-                "icon": "📋🛡️",
-                "title": "AI Evaluation & Assurance",
-                "subtitle": "Evidence Before Deployment",
-                "definition": "The testing that should happen before, and continue after, an AI system is released: measuring performance, probing failure modes, checking effects on different groups and red-teaming for misuse. Assurance turns this evidence into justified confidence that a system is fit for purpose. Its weakness is maturity: for most AI systems, proven and standardised assurance methods don't yet exist.",
+                "themeName": "AI in Society",
+                "icon": "📖🤖",
+                "title": "AI Literacy",
+                "subtitle": "Knowing What to Ask of a Machine",
+                "definition": "The knowledge and skills people need to use AI well and to question it: what it is, what it can and cannot do, how its outputs are produced, and when to distrust them. It ranges from basic public awareness to the technical competence needed to build or oversee systems. It is increasingly a legal duty as well as an educational goal.",
                 "characteristics": [
-                        "Pre-deployment testing on realistic data, not just benchmark scores",
-                        "Subgroup error analysis: who the system fails, not only how often",
-                        "Red-teaming: deliberately attacking a system to find harmful or unexpected behaviour",
-                        "Worst-case analysis: name the most damaging plausible failure, not just the average error rate",
-                        "Post-market monitoring: evaluation continues as data and use change"
+                        "Layers: awareness (what AI is), use (getting good results), critique (judging outputs), and rights (knowing how to challenge a decision)",
+                        "Not the same as digital skills: using a tool fluently is different from understanding its limits",
+                        "Role-specific: someone reviewing AI decisions needs more than a member of the public",
+                        "A precondition for meaningful oversight: a reviewer who doesn't understand a system can't challenge it",
+                        "Unequal by default: literacy gaps follow existing divides in education, age and income"
                 ],
                 "examples": [
-                        "The UK AI Security Institute (renamed from AI Safety Institute, 2025): pre-deployment testing of frontier models",
-                        "The medicines parallel: phased trials and regulatory approval before a drug reaches patients",
-                        "EU AI Act conformity assessment for high-risk systems",
-                        "Model cards documenting tested performance and known limitations",
-                        "Whittlestone & Clarke (2022): no proven effective methods yet exist for assuring most AI systems"
+                        "EU AI Act, Article 4: providers and deployers must ensure staff AI literacy, applying from 2 February 2025",
+                        "UNESCO AI competency frameworks for students and for teachers (2024)",
+                        "The OECD and European Commission AI literacy framework for schools, informing PISA 2029",
+                        "Elements of AI (University of Helsinki, 2018): a free course taken by over a million people",
+                        "Lateral reading: checking an AI answer against independent sources rather than trusting its confidence"
                 ]
         },
         {
                 "theme": "governance",
                 "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
-                "themeName": "AI in Society & Governance",
+                "themeName": "AI in Society",
                 "icon": "🔏🖼️",
                 "title": "Content Provenance & Watermarking",
                 "subtitle": "Proving Where Content Came From",
@@ -3910,9 +3963,81 @@ const CARDS = [
                 ]
         },
         {
-                "theme": "governance",
-                "themeColor": "linear-gradient(135deg, #7F5539 0%, #C9A66B 100%)",
-                "themeName": "AI in Society & Governance",
+                "theme": "policy",
+                "themeColor": "linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%)",
+                "themeName": "AI Governance & Policy",
+                "icon": "🧾🔍",
+                "title": "Algorithmic Accountability",
+                "subtitle": "Who Answers When the System Is Wrong?",
+                "definition": "The principle that someone identifiable must answer for an algorithmic system's decisions: able to explain them, justify them and put them right. It depends on clear ownership of each step, records detailed enough to reconstruct any decision, and a route for affected people to challenge outcomes. When responsibility is spread across vendors, developers and operators, it can vanish entirely.",
+                "characteristics": [
+                        "Named roles: a responsible owner at each stage — design, procurement, deployment, review",
+                        "Audit trails: logs sufficient to reconstruct and explain any individual decision afterwards",
+                        "Contestability: people can learn a decision was made, challenge it and get it reconsidered",
+                        "Moral crumple zone (Elish, 2019): blame tends to land on the nearest human operator, not the system's designers",
+                        "A tension to resolve explicitly: auditability needs data retained, while privacy wants it minimised"
+                ],
+                "examples": [
+                        "The UK Algorithmic Transparency Recording Standard: mandatory for central government departments since 2024",
+                        "The explainability test: could the responsible official justify this decision to a parliamentary committee?",
+                        "The Uber autonomous-vehicle fatality (2018): the backup safety driver faced criminal charges, the company did not",
+                        "Model cards and datasheets: standard documentation of a model's intended use, data and limits",
+                        "Aviation's blame history: automation praised for successes, human operators blamed for failures",
+                        "The Post Office Horizon scandal: a legal presumption that computers work correctly left hundreds of sub-postmasters unable to challenge faulty software"
+                ]
+        },
+        {
+                "theme": "policy",
+                "themeColor": "linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%)",
+                "themeName": "AI Governance & Policy",
+                "icon": "📋🛡️",
+                "title": "AI Evaluation & Assurance",
+                "subtitle": "Evidence Before Deployment",
+                "definition": "The testing that should happen before, and continue after, an AI system is released: measuring performance, probing failure modes, checking effects on different groups and red-teaming for misuse. Assurance turns this evidence into justified confidence that a system is fit for purpose. Its weakness is maturity: for most AI systems, proven and standardised assurance methods don't yet exist.",
+                "characteristics": [
+                        "Pre-deployment testing on realistic data, not just benchmark scores",
+                        "Subgroup error analysis: who the system fails, not only how often",
+                        "Red-teaming: deliberately attacking a system to find harmful or unexpected behaviour",
+                        "Worst-case analysis: name the most damaging plausible failure, not just the average error rate",
+                        "Post-market monitoring: evaluation continues as data and use change",
+                        "Voluntary access can be withdrawn: without statutory pre-market authority, testing depends on developers' goodwill",
+                        "Evaluate the whole human–AI system, not the model alone: people and systems adapt to each other after release"
+                ],
+                "examples": [
+                        "The UK AI Security Institute (renamed from AI Safety Institute, 2025): pre-deployment testing of frontier models",
+                        "The medicines parallel: phased trials and regulatory approval before a drug reaches patients",
+                        "EU AI Act conformity assessment for high-risk systems",
+                        "Model cards documenting tested performance and known limitations",
+                        "Whittlestone & Clarke (2022): no proven effective methods yet exist for assuring most AI systems"
+                ]
+        },
+        {
+                "theme": "policy",
+                "themeColor": "linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%)",
+                "themeName": "AI Governance & Policy",
+                "icon": "⏳🔒",
+                "title": "The Collingridge Dilemma",
+                "subtitle": "Too Early to Know, Too Late to Change",
+                "definition": "A technology is easiest to shape when it is new, but its effects only become clear once it is widespread, and by then it is hard to change. David Collingridge described the problem in 1980. It explains the recurring complaint that AI regulation is either premature or too late.",
+                "characteristics": [
+                        "The information problem: early on, harms can't be predicted well enough to justify specific rules",
+                        "The power problem: once embedded in infrastructure, markets and habits, a technology resists change",
+                        "The pacing problem: technology moves faster than law-making can follow",
+                        "Responses: adaptive regulation, sandboxes, review clauses and staged deployment keep options open",
+                        "For AI the window is unusually short: adoption takes months, not decades"
+                ],
+                "examples": [
+                        "Collingridge (1980), The Social Control of Technology",
+                        "Social media: rules on content and data arrived after platforms had billions of users",
+                        "Cars: seatbelt laws came decades after mass car ownership",
+                        "The UK FCA's regulatory sandbox (2016): learning before rules harden",
+                        "Generative AI after ChatGPT (2022): mass use arrived before most governance frameworks covered it"
+                ]
+        },
+        {
+                "theme": "policy",
+                "themeColor": "linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%)",
+                "themeName": "AI Governance & Policy",
                 "icon": "🚦📜",
                 "title": "Risk-Based AI Regulation",
                 "subtitle": "Rules Scaled to the Stakes",
@@ -3929,7 +4054,150 @@ const CARDS = [
                         "Digital Omnibus (in force July 2026): Annex III high-risk duties deferred to 2 December 2027, Annex I to 2 August 2028",
                         "Article 50 transparency duties applied from 2 August 2026",
                         "Annex III high-risk areas include credit scoring, recruitment, education, essential services and law enforcement",
-                        "The UK approach: regulators such as the ICO, MHRA and FCA applying cross-sector AI principles"
+                        "The UK approach: regulators such as the ICO, MHRA and FCA applying cross-sector AI principles",
+                        "The Digital Regulation Cooperation Forum (2020): the CMA, ICO, Ofcom and FCA coordinating on cross-cutting digital issues"
+                ]
+        },
+        {
+                "theme": "policy",
+                "themeColor": "linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%)",
+                "themeName": "AI Governance & Policy",
+                "icon": "🪝🏛️",
+                "title": "Regulatory Capture",
+                "subtitle": "When the Watched Shape the Watchers",
+                "definition": "Regulatory capture happens when a regulator comes to serve the industry it oversees rather than the public. It rarely involves corruption. It grows through shared expertise, career paths, dependence on industry information and lobbying. In AI the risk is acute, because governments depend on frontier developers for the knowledge needed to regulate them.",
+                "characteristics": [
+                        "The revolving door: people move between firms, advisory roles and regulators, carrying loyalties and contacts",
+                        "Information asymmetry: regulators rely on industry for technical knowledge and access to models",
+                        "Cost asymmetry: large firms absorb compliance costs and shape rules that smaller rivals can't",
+                        "Jurisdictional bottlenecks: one country's regulator becomes the gatekeeper for firms based there",
+                        "Structural erosion: trade agreement clauses can limit powers such as requiring access to source code",
+                        "Self-assessment: when developers choose their own evaluators, oversight becomes marking your own homework"
+                ],
+                "examples": [
+                        "Stigler (1971): the economic theory of regulation that named the problem",
+                        "The GDPR one-stop shop: Ireland's regulator leads cases against many big tech firms based there",
+                        "USMCA (2020): bars governments from requiring disclosure of source code as a condition of market access",
+                        "Industry-led AI standards bodies proposed by developers, modelled on financial self-regulators",
+                        "Cooling-off rules for officials joining firms they oversaw, such as the UK's ACOBA"
+                ]
+        },
+        {
+                "theme": "policy",
+                "themeColor": "linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%)",
+                "themeName": "AI Governance & Policy",
+                "icon": "🏗️📐",
+                "title": "National AI Strategies",
+                "subtitle": "How Countries Plan for AI",
+                "definition": "A national AI strategy is a government's plan for developing, adopting and governing AI. It usually rests on pillars such as research, skills, compute, data and regulation. Most early strategies prioritised growth and competitiveness and added governance later, so a tension between industrial strategy and responsible governance runs through many of them. Success depends less on design than on implementation and institutional continuity.",
+                "characteristics": [
+                        "Common pillars: research and talent, compute and infrastructure, data access, adoption, and regulation",
+                        "Growth first, governance later: many strategies began as industrial policy",
+                        "The state as investor: governments shaping markets directly, not only correcting them",
+                        "Implementation is the weak point: restructuring and leadership changes break continuity",
+                        "Coordination: AI cuts across ministries, so someone must own it"
+                ],
+                "examples": [
+                        "Canada's Pan-Canadian AI Strategy (2017): the first national AI strategy",
+                        "Hall & Pesenti (2017), Growing the AI Industry in the UK: 18 recommendations, including data trusts",
+                        "The UK National AI Strategy (2021) and the AI Opportunities Action Plan (2025)",
+                        "The UAE's National Strategy for AI 2031 (2017), with the world's first Minister of State for AI",
+                        "Mazzucato (2013), The Entrepreneurial State: the case for the state as a risk-taking investor"
+                ]
+        },
+        {
+                "theme": "policy",
+                "themeColor": "linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%)",
+                "themeName": "AI Governance & Policy",
+                "icon": "📜🌍",
+                "title": "The Brussels Effect",
+                "subtitle": "Exporting Rules Through Markets",
+                "definition": "The EU's ability to set global standards because companies apply its rules everywhere rather than run separate products for one market. Anu Bradford named it, with GDPR as the leading example. Whether the EU AI Act will repeat it is contested.",
+                "characteristics": [
+                        "De facto effect: companies adopt EU rules worldwide because one standard is cheaper than several",
+                        "De jure effect: other governments copy EU rules into their own laws",
+                        "Conditions: a large market, regulatory capacity, strict rules and products that are hard to split by market",
+                        "The AI Act test: rules for a fast-moving technology may export less easily than data protection rules",
+                        "Self-dilution: delaying or simplifying its own rules weakens the EU's pull"
+                ],
+                "examples": [
+                        "Bradford (2020), The Brussels Effect: How the European Union Rules the World",
+                        "GDPR (2018): privacy rules mirrored in many national laws",
+                        "EU common-charger rule: one requirement that moved a global product line to USB-C",
+                        "California's AI Transparency Act, aligned with the EU's original August 2026 transparency deadline",
+                        "The Digital Omnibus (2026): the EU deferring parts of its own AI Act"
+                ]
+        },
+        {
+                "theme": "policy",
+                "themeColor": "linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%)",
+                "themeName": "AI Governance & Policy",
+                "icon": "🗺️🧭",
+                "title": "Five AI Governance Models (Five AIMS)",
+                "subtitle": "Five Ideologies of AI Governance",
+                "definition": "A framework from Hall, O'Hara and Noro that extends the Four Internets model to AI. It describes five ideal types of AI Management Strategy (AIMS), each reflecting different values about who should control AI and why. Real countries mix them, so the framework works best for reading policy positions rather than labelling nations.",
+                "characteristics": [
+                        "Open: shared, collaborative innovation for the public good",
+                        "Bourgeois: AI's potential pursued only once rights and civility are protected, through procedural rules",
+                        "Paternal: limits on what AI may produce or achieve, to secure chosen outcomes",
+                        "Commercial: markets and investors decide where AI's value lies",
+                        "Hacking: software used to challenge established authority",
+                        "Three futures often sketched: fragmentation into blocs, convergence on one dominant model, or genuine multilateral co-governance"
+                ],
+                "examples": [
+                        "O'Hara & Hall (2021), Four Internets: the Open, Bourgeois, Commercial and Paternal internets, plus the Spoiler",
+                        "Hall, O'Hara & Noro (2025): the Five AIMS framework",
+                        "O'Hara & Hall (2026): the EU AI Act evaluated through the Five AIMS",
+                        "The Beijing AI Principles (2019): China's research-community statement of AI ethics",
+                        "Health technology regulators: rights-based, procedural gatekeeping that fits the Bourgeois type rather than the Paternal one"
+                ]
+        },
+        {
+                "theme": "policy",
+                "themeColor": "linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%)",
+                "themeName": "AI Governance & Policy",
+                "icon": "🏔️🤝",
+                "title": "Frontier AI & the Summit Process",
+                "subtitle": "From Bletchley to New Delhi",
+                "definition": "The series of international summits on advanced AI that began at Bletchley Park in 2023. They produced declarations, voluntary company commitments and new national testing institutes, but no binding agreements. Their changing names track a shift in emphasis from safety towards innovation and impact.",
+                "characteristics": [
+                        "Frontier AI: the most capable general-purpose models, where the most severe risks are expected",
+                        "Two risks named at Bletchley: misuse (people deliberately causing harm) and loss of control (systems acting in ways their developers didn't intend)",
+                        "Name drift: AI Safety Summit → AI Seoul Summit → AI Action Summit → AI Impact Summit",
+                        "Declarations as forcing functions: their main achievement has been building institutions, not binding commitments",
+                        "Who signs matters: participation shapes what each declaration can claim"
+                ],
+                "examples": [
+                        "The Bletchley Declaration (November 2023): 28 countries and the EU, including the US and China",
+                        "Seoul (May 2024): Frontier AI Safety Commitments from 16 companies, and an international network of AI safety institutes",
+                        "The Paris AI Action Summit (February 2025): the US and UK declined to sign the declaration",
+                        "The New Delhi AI Impact Summit (February 2026): the first Global South host; a non-binding declaration endorsed by 88 countries and organisations",
+                        "The International AI Safety Report (2025), chaired by Yoshua Bengio"
+                ]
+        },
+        {
+                "theme": "policy",
+                "themeColor": "linear-gradient(135deg, #1F3A5F 0%, #4A6FA5 100%)",
+                "themeName": "AI Governance & Policy",
+                "icon": "🕊️🌍",
+                "title": "UN & Multilateral AI Governance",
+                "subtitle": "Every Country at the Table?",
+                "definition": "Efforts to govern AI through the United Nations and other multilateral bodies, where every state has a seat. The UN has chosen light, coordinating institutions (a scientific panel, a global dialogue and a small AI office) rather than a new agency with enforcement powers. Meanwhile, rival blocs are forming outside it, making fragmentation the more likely default.",
+                "characteristics": [
+                        "The representation gap: 7 countries take part in every major non-UN AI initiative sampled by the UN advisory body; 118, mostly in the Global South, take part in none",
+                        "Coordination, not enforcement: the advisory body found no case yet for an agency with inspection powers",
+                        "The IAEA analogy has limits: nuclear control relies on scarce, traceable materials; AI has no equivalent chokepoint",
+                        "Comparators: the IPCC for shared science, FATF for standards without a treaty, CERN for pooled research",
+                        "Sovereignty blocks consensus: binding data governance proved the hardest recommendation to agree",
+                        "Bloc formation: China-led and US-led groupings compete over rules and supply chains"
+                ],
+                "examples": [
+                        "UN High-Level Advisory Body (2024), Governing AI for Humanity: seven recommendations",
+                        "The Global Digital Compact (September 2024), adopted at the Summit of the Future",
+                        "Resolution A/RES/79/325 (August 2025): a 40-member Independent International Scientific Panel on AI and a Global Dialogue on AI Governance",
+                        "The first Global Dialogue, Geneva (July 2026); the second is due in New York in May 2027",
+                        "WAICO (July 2026): a China-led organisation of 29 founding members, headquartered in Shanghai, with no G7 or EU member",
+                        "Pax Silica (December 2025): a US-led coalition to secure AI supply chains, from minerals to compute"
                 ]
         }
 ];
@@ -3954,7 +4222,8 @@ const CARDS = [
             {id: 'advanced', name: 'Advanced Techniques', class: 'theme-advanced'},
             {id: 'xai', name: 'XAI & Interpretability', class: 'theme-xai'},
             {id: 'optimization', name: 'Optimization & Deployment', class: 'theme-optimization'},
-            {id: 'governance', name: 'AI in Society & Governance', class: 'theme-governance'}
+            {id: 'governance', name: 'AI in Society', class: 'theme-governance'},
+            {id: 'policy', name: 'AI Governance & Policy', class: 'theme-policy'}
         ];
 
         function renderCard(index) {
