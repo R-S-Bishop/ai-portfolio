@@ -1095,6 +1095,27 @@ const CARDS = [
                         "Customer-service triage: intent recognition routing messages to the right team"
                 ]
         },
+                "theme": "language",
+                "themeColor": "linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%)",
+                "themeName": "Language AI",
+                "icon": "🧮📄",
+                "title": "Bag-of-Words & TF-IDF",
+                "subtitle": "Turning Text into Numbers",
+                "definition": "Two classic ways to represent text as numbers so a model can work with it. Bag-of-words counts how often each vocabulary word appears in a document, ignoring word order. TF-IDF (term frequency–inverse document frequency) reweights those counts, so a word scores highly when it's frequent in one document but rare across the collection.",
+                "characteristics": [
+                        "The vocabulary: every unique word becomes one column, so documents become long, mostly-zero vectors",
+                        "Word order is lost: \"dog bites man\" and \"man bites dog\" look identical",
+                        "Term frequency: how often a word appears in this document",
+                        "Inverse document frequency: down-weights words that appear everywhere, such as \"the\"",
+                        "Words are treated as independent: synonyms and context are missed",
+                        "Fast, cheap and explainable: each feature is a word you can inspect"
+                        "In a document about space, \"rocket\" scores high and \"the\" scores near zero",
+                        "Early spam filters built on word counts",
+                        "Search engines ranked documents by TF-IDF before neural search",
+                        "scikit-learn's CountVectorizer and TfidfVectorizer",
+                        "n-grams: counting word pairs (\"not good\") to keep a little word order"
+                ]
+        },
         {
                 "theme": "language",
                 "themeColor": "linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%)",
@@ -1109,7 +1130,8 @@ const CARDS = [
                         "Similar words have similar vectors",
                         "Foundation for all neural NLP",
                         "Tokenizer design carries a fairness dimension: non-Latin scripts often cost more tokens per sentence (the 'token penalty')",
-                        "Classic pipelines split text into whole words; modern models use subword tokens, building rare words from common pieces"
+                        "Classic pipelines split text into whole words; modern models use subword tokens, building rare words from common pieces",
+                        "Static embeddings (word2vec, GloVe) give each word one vector whatever its context. Contextual embeddings depend on the sentence, so \"bank\" differs by meaning."
                 ],
                 "examples": [
                         "Word2Vec (skip-gram, CBOW)",
@@ -1202,6 +1224,31 @@ const CARDS = [
                         "Organizations (Google, UN)",
                         "Locations (London, Pacific Ocean)",
                         "Dates and times"
+                ]
+        },
+        {
+                "theme": "language",
+                "themeColor": "linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%)",
+                "themeName": "Language AI",
+                "icon": "🏷️📨",
+                "title": "Text Classification",
+                "subtitle": "Sorting Text into Categories",
+                "definition": "Assigning a label to a piece of text, such as spam or not spam, a topic or an intent. Classic systems turn text into numbers (for example with TF-IDF) and train a supervised classifier on labelled examples. Modern systems fine-tune or prompt a language model. Sentiment analysis is one type of text classification.",
+                "characteristics": [
+                        "Supervised learning: needs labelled examples of each category",
+                        "The pipeline: clean the text, represent it as numbers, train a classifier, then test on held-out data",
+                        "Classic classifiers: naive Bayes, logistic regression and support vector machines",
+                        "Types of task: binary, multi-class, or multi-label (one text can carry several labels)",
+                        "Evaluation: precision, recall and a confusion matrix, especially when categories are imbalanced",
+                        "Label bias: labels carry the labellers' judgements, so bias in the labels becomes bias in the classifier"
+                ],
+                "examples": [
+                        "Email spam filtering",
+                        "Routing customer messages to the right team by intent",
+                        "Topic tagging of news articles",
+                        "Flagging abusive content for moderation",
+                        "TF-IDF plus logistic regression: a common first baseline before trying a language model",
+                        "Zero-shot classification: asking a language model to pick a label with no training examples"
                 ]
         },
         {
@@ -4235,9 +4282,9 @@ const CARDS = [
             cardEl.classList.remove('flipped');
             
             // Apply highlighting if search is active
-            const title = searchQuery ? highlightText(card.title, searchQuery) : card.title;
-            const subtitle = searchQuery ? highlightText(card.subtitle, searchQuery) : card.subtitle;
-            const definition = searchQuery ? highlightText(card.definition, searchQuery) : card.definition;
+            const title = searchQuery ? highlightText(card.title) : card.title;
+            const subtitle = searchQuery ? highlightText(card.subtitle) : card.subtitle;
+            const definition = searchQuery ? highlightText(card.definition) : card.definition;
             
             frontEl.innerHTML = `
                 <div class="theme-badge" style="background: ${card.themeColor}">${card.themeName}</div>
@@ -4253,14 +4300,14 @@ const CARDS = [
                 <div class="section-title">Key Characteristics:</div>
                 <div class="examples">
                     ${card.characteristics.map(c => {
-                        const highlighted = searchQuery ? highlightText(c, searchQuery) : c;
+                        const highlighted = searchQuery ? highlightText(c) : c;
                         return `<div class="example-item">• ${highlighted}</div>`;
                     }).join('')}
                 </div>
                 <div class="section-title">Examples:</div>
                 <div class="examples">
                     ${card.examples.map(e => {
-                        const highlighted = searchQuery ? highlightText(e, searchQuery) : e;
+                        const highlighted = searchQuery ? highlightText(e) : e;
                         return `<div class="example-item">👉 ${highlighted}</div>`;
                     }).join('')}
                 </div>
@@ -4328,6 +4375,8 @@ const CARDS = [
         document.getElementById('nextBtn').addEventListener('click', nextCard);
 
         document.addEventListener('keydown', function(e) {
+            // Leave keys alone while the reader is typing (search box or any other field)
+            if (e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
             if (e.key === 'ArrowRight') nextCard();
             if (e.key === 'ArrowLeft') previousCard();
             if (e.key === ' ') {
@@ -4353,17 +4402,50 @@ const CARDS = [
         const searchResultsInfo = document.getElementById('searchResultsInfo');
         let searchQuery = '';
 
-        function highlightText(text, query) {
-            if (!query) return text;
-            const regex = new RegExp(`(${query})`, 'gi');
-            return text.replace(regex, '<span class="highlight">$1</span>');
+        let highlightRegex = null;
+
+        function escapeRegExp(s) {
+            return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        // Lowercase, and treat hyphens and dashes as spaces ("TF-IDF" -> "tf idf")
+        function normalise(s) {
+            return s.toLowerCase().replace(/[-‐-―\/]/g, ' ');
+        }
+
+        // Light suffix stripping for loose matching ("classifier", "classification" -> "classif")
+        const SUFFIXES = ['ications', 'ication', 'izations', 'ization', 'isations', 'isation',
+                          'ations', 'ation', 'iers', 'ier', 'ings', 'ing', 'ers', 'er',
+                          'ities', 'ity', 'ies', 'es', 'ed', 'ly', 's'];
+        function stem(term) {
+            for (const suf of SUFFIXES) {
+                if (term.endsWith(suf) && term.length - suf.length >= 4) return term.slice(0, -suf.length);
+            }
+            return term;
+        }
+
+        function highlightText(text) {
+            if (!highlightRegex) return text;
+            return text.replace(highlightRegex, '<span class="highlight">$1</span>');
+        }
+
+        function cardText(card) {
+            return normalise([card.title, card.subtitle, card.definition,
+                ...card.characteristics, ...card.examples, card.themeName].join(' '));
+        }
+
+        // A term matches the text as written, or with spaces removed ("tfidf" finds "TF-IDF")
+        function termMatches(text, squashed, term) {
+            return text.includes(term) || (term.length >= 5 && squashed.includes(term));
         }
 
         function performSearch(query) {
-            searchQuery = query.trim().toLowerCase();
-            
-            if (!searchQuery) {
+            const terms = normalise(query).split(/\s+/).filter(Boolean);
+            searchQuery = terms.join(' ');
+
+            if (!terms.length) {
                 // Clear search
+                highlightRegex = null;
                 state.filteredCards = [...CARDS];
                 searchResultsInfo.classList.remove('visible');
                 clearSearch.classList.remove('visible');
@@ -4372,28 +4454,37 @@ const CARDS = [
                 return;
             }
 
-            // Filter cards based on search query
-            state.filteredCards = CARDS.filter(card => {
-                const searchFields = [
-                    card.title,
-                    card.subtitle,
-                    card.definition,
-                    ...card.characteristics,
-                    ...card.examples,
-                    card.themeName
-                ].join(' ').toLowerCase();
-                
-                return searchFields.includes(searchQuery);
+            const run = (ts) => CARDS.filter(card => {
+                const text = cardText(card);
+                const squashed = text.replace(/\s+/g, '');
+                return ts.every(t => termMatches(text, squashed, t));
             });
 
-            // Show results info
-            if (state.filteredCards.length > 0) {
-                searchResultsInfo.textContent = `Found ${state.filteredCards.length} card${state.filteredCards.length === 1 ? '' : 's'} matching "${query}"`;
+            // 1. Every word, in any order. 2. If nothing matches, try word stems.
+            let used = terms;
+            let results = run(terms);
+            let loose = false;
+            if (!results.length) {
+                const stems = terms.map(stem);
+                if (stems.some((s, i) => s !== terms[i])) {
+                    results = run(stems);
+                    used = stems;
+                    loose = results.length > 0;
+                }
+            }
+
+            const shown = query.trim();
+            if (results.length > 0) {
+                state.filteredCards = results;
+                highlightRegex = new RegExp('(' + [...used].sort((a, b) => b.length - a.length).map(escapeRegExp).join('|') + ')', 'gi');
+                searchResultsInfo.textContent = loose
+                    ? `No exact match for "${shown}", showing ${results.length} close match${results.length === 1 ? '' : 'es'}`
+                    : `Found ${results.length} card${results.length === 1 ? '' : 's'} matching "${shown}"`;
                 searchResultsInfo.classList.add('visible');
                 state.currentIndex = 0;
                 renderCard(0);
             } else {
-                searchResultsInfo.textContent = `No cards found matching "${query}"`;
+                searchResultsInfo.textContent = `No cards found matching "${shown}"`;
                 searchResultsInfo.classList.add('visible');
             }
 
