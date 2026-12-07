@@ -1088,13 +1088,15 @@ const CARDS = [
                         "Simplifying has costs: stock stopword lists can drop \"not\", and lowercasing removes capitals that entity recognition relies on"
                 ],
                 "examples": [
-                        "Stemming cuts suffixes (\"studies\" → \"studi\"); lemmatisation uses a dictionary (\"better\" → \"good\")",
+                        "Stemming cuts suffixes (\"studies\" → \"studi\"); lemmatisation uses a dictionary (\"better\" → \"good\"); \"ran\" → \"run\" needs a dictionary, so it's lemmatisation, not stemming",
                         "\"The treatment was not effective\" reversing its meaning once \"not\" is removed as a stopword",
                         "Classic toolkits: NLTK and spaCy",
                         "Modern models use subword tokens (byte-pair encoding) and keep the full text",
-                        "Customer-service triage: intent recognition routing messages to the right team"
+                        "Customer-service triage: intent recognition routing messages to the right team",
+                        "Tenney, Das & Pavlick (2019): BERT's layers encode the classic stages in roughly pipeline order, but it often revises earlier decisions using later context"
                 ]
         },
+        {
                 "theme": "language",
                 "themeColor": "linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%)",
                 "themeName": "Language AI",
@@ -1109,7 +1111,10 @@ const CARDS = [
                         "Inverse document frequency: down-weights words that appear everywhere, such as \"the\"",
                         "Words are treated as independent: synonyms and context are missed",
                         "Fast, cheap and explainable: each feature is a word you can inspect"
+                ],
+                "examples": [
                         "In a document about space, \"rocket\" scores high and \"the\" scores near zero",
+                        "Karen Spärck Jones (1972) introduced inverse document frequency",
                         "Early spam filters built on word counts",
                         "Search engines ranked documents by TF-IDF before neural search",
                         "scikit-learn's CountVectorizer and TfidfVectorizer",
@@ -1169,12 +1174,13 @@ const CARDS = [
                 "icon": "🤖📚",
                 "title": "Large Language Model (LLM)",
                 "subtitle": "Advanced NLP",
-                "definition": "Neural networks trained on massive amounts of text data that can understand and generate human-like text, performing various language tasks without task-specific training.",
+                "definition": "Neural networks trained on massive amounts of text data that can interpret and generate human-like text, inferring meaning from patterns in language, and performing various language tasks without task-specific training.",
                 "characteristics": [
                         "Billions of parameters",
                         "Pre-trained on vast text corpora",
                         "Few-shot and zero-shot learning",
-                        "Emergent capabilities at scale"
+                        "Emergent capabilities at scale",
+                        "Doesn't learn from use: the model's weights don't change during a conversation. Memory features store notes for later prompts, and whether conversations train future models depends on the provider's terms"
                 ],
                 "examples": [
                         "GPT-4, Claude, Gemini",
@@ -1312,6 +1318,30 @@ const CARDS = [
                         "Open-domain QA",
                         "Chatbots and assistants",
                         "Search engine snippets"
+                ]
+        },
+        {
+                "theme": "language",
+                "themeColor": "linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%)",
+                "themeName": "Language AI",
+                "icon": "📝✂️",
+                "title": "Text Summarisation: Extractive vs Abstractive",
+                "subtitle": "Selecting the Source or Writing Anew",
+                "definition": "Two ways to condense a text. Extractive summarisation selects and ranks sentences from the source, so every sentence can be traced back to it. Abstractive summarisation generates new sentences, which reads more naturally but can introduce errors the source never contained, often subtle ones.",
+                "characteristics": [
+                        "Extractive: selects and ranks sentences from the source, so every sentence can be traced back; less fluent",
+                        "Abstractive: generates new sentences, reading more naturally but risking content the source doesn't support",
+                        "Hybrid: extract the key passages first, then generate a summary from them",
+                        "In regulated settings, traceability often matters more than fluency",
+                        "Evaluation: overlap scores such as ROUGE, plus checks that each claim is supported by the source"
+                ],
+                "examples": [
+                        "Mihalcea & Tarau (2004): TextRank, ranking sentences with a graph algorithm for extractive summaries",
+                        "El-Kassas et al. (2021): a survey classifying summarisation as extractive, abstractive or hybrid",
+                        "Maynez et al. (2020): human reviewers found unsupported content in summaries from every abstractive model tested",
+                        "Language-model summaries: abstractive by default",
+                        "Systems that show the source passage beside each generated sentence",
+                        "Legal and clinical summaries, where every claim must trace back to the record"
                 ]
         },
         {
@@ -1816,13 +1846,15 @@ const CARDS = [
                         "Typically 70/15/15 or 80/10/10 split",
                         "Training set: learn patterns",
                         "Validation set: tune hyperparameters",
-                        "Test set: final performance evaluation"
+                        "Test set: final performance evaluation",
+                        "Leakage: if test cases influence training or tuning, results are inflated; with language models this includes tuning prompts on the cases used to report results"
                 ],
                 "examples": [
                         "Stratified split for imbalanced data",
                         "Time-based split for time series",
                         "K-fold cross-validation",
-                        "Holdout validation"
+                        "Holdout validation",
+                        "Kapoor & Narayanan (2023): leakage found in 294 published papers across 17 scientific fields"
                 ]
         },
         {
@@ -2458,7 +2490,10 @@ const CARDS = [
                         "Reduces overfitting assessment bias",
                         "Better use of limited data",
                         "K-fold is most common variant",
-                        "More computationally expensive"
+                        "More computationally expensive",
+                        "Report the mean and the spread across folds: a wide spread means an unstable model",
+                        "On small data a single split can be lucky; leave-one-out uses every example for testing once",
+                        "The one-standard-error rule of thumb: prefer the simplest model whose score is within one standard error of the best (Hastie, Tibshirani & Friedman, 2009)"
                 ],
                 "examples": [
                         "K-fold cross-validation",
@@ -2829,6 +2864,32 @@ const CARDS = [
                 ]
         },
         {
+                "theme": "advanced",
+                "themeColor": "linear-gradient(135deg, #C471F5 0%, #FA71CD 100%)",
+                "themeName": "Advanced Techniques",
+                "icon": "💬💉",
+                "title": "Prompt Injection",
+                "subtitle": "Instructions Hidden in the Input",
+                "definition": "An attack in which text that a model reads as data (a web page, an email, an uploaded document) contains instructions the model follows as if they came from its user or developer. It matters most when a model can take actions or see private data, and it has no complete fix: defences reduce the risk rather than remove it.",
+                "characteristics": [
+                        "Direct injection: the user types instructions meant to override the system's rules",
+                        "Indirect injection: instructions hidden in content the model retrieves or is given, such as a web page, email or document",
+                        "Models can't reliably tell data from instructions, so defences reduce the risk rather than remove it",
+                        "Risk grows with what the model can do: tools, actions and private data turn a misleading answer into a breach",
+                        "Defences: label untrusted content, tell the model to treat it as data, limit permissions, keep a person approving consequential actions, and test with planted instructions",
+                        "An unsolved problem for autonomous agents that browse, read email or run code",
+                        "Named in 2022; the top risk on OWASP's list of LLM application risks since its first edition in 2023"
+                ],
+                "examples": [
+                        "Greshake et al. (2023): indirect prompt injection demonstrated against real LLM-integrated applications, including Bing Chat",
+                        "Hidden text in a web page or email steering an AI assistant, for example to forward private messages",
+                        "White-on-white text in a document altering the summary an AI writes of it",
+                        "OWASP Top 10 for LLM Applications (2026): prompt injection still ranked LLM01",
+                        "UK NCSC (2025): unlike SQL injection, prompt injection may never be fully mitigated",
+                        "Least privilege: an assistant with no tools or private data can mislead but can't act"
+                ]
+        },
+        {
                 "theme": "xai",
                 "themeColor": "linear-gradient(135deg, #00B4DB 0%, #0083B0 100%)",
                 "themeName": "XAI & Interpretability",
@@ -2957,7 +3018,8 @@ const CARDS = [
                         "Shows token-to-token relationships",
                         "Identifies relevant context windows",
                         "Helps diagnose model failures",
-                        "Native to transformer architectures"
+                        "Native to transformer architectures",
+                        "Caveat: whether attention weights faithfully explain a prediction is contested (Jain & Wallace, 2019; Wiegreffe & Pinter, 2019)"
                 ],
                 "examples": [
                         "BERT attention head visualization",
@@ -3074,7 +3136,8 @@ const CARDS = [
                         "Enables decoupled architecture — model updates without client-side changes",
                         "Returns structured responses (JSON) enabling downstream processing",
                         "Versioned endpoints preserve backwards compatibility during model upgrades",
-                        "Latency and token usage typically billed per call"
+                        "Latency and token usage typically billed per call",
+                        "Check whether a model name is an alias the provider can repoint to a newer version: for repeatable results, call a fixed model ID, log it with every call, and re-test before switching"
                 ],
                 "examples": [
                         "Anthropic /v1/messages endpoint for Claude completions",
@@ -3490,13 +3553,14 @@ const CARDS = [
                         "Dynamic importance weighting",
                         "Captures long-range dependencies",
                         "Foundation of Transformers",
-                        "Improves interpretability"
+                        "Attention weights are sometimes read as explanations, but whether they explain a prediction is contested; hosted models don't expose them"
                 ],
                 "examples": [
                         "Transformer models (GPT, BERT)",
                         "Machine translation",
                         "Image captioning",
-                        "Self-attention in language models"
+                        "Self-attention in language models",
+                        "Jain & Wallace (2019) argued attention is not explanation; Wiegreffe & Pinter (2019) replied that it depends on how explanation is defined"
                 ]
         },
         {
@@ -3766,7 +3830,8 @@ const CARDS = [
                         "Temperature reshapes the probability distribution: below 1 sharpens toward the safe choice, above 1 flattens it for variety",
                         "Top-k and top-p (nucleus) sampling restrict the choice to the most probable tokens, discarding the unlikely long tail",
                         "Beam search keeps several candidate sequences open at once, optimising for the best whole output rather than the best next token",
-                        "Chosen tokens are detokenised — reassembled from subword pieces back into human-readable text"
+                        "Chosen tokens are detokenised — reassembled from subword pieces back into human-readable text",
+                        "Sampling above temperature 0 varies by design, and even temperature 0 isn't guaranteed to repeat on hosted APIs, so repeatability must be tested, not assumed"
                 ],
                 "examples": [
                         "Temperature 0 for deterministic, factual tasks (code generation, data extraction)",
