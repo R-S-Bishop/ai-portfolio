@@ -955,8 +955,10 @@ const CARDS = [
                 "characteristics": [
                         "Convolutional and pooling layers",
                         "Spatial hierarchy feature learning",
-                        "Translation invariant",
-                        "Parameter efficient through weight sharing"
+                        "Convolution is translation-equivariant; pooling adds some invariance",
+                        "Parameter efficient through weight sharing",
+                        "Kernel (filter) values are learned during training, not set by hand",
+                        "Locality is built in: each layer looks at small neighbourhoods, and the area each unit sees widens with depth"
                 ],
                 "examples": [
                         "Image classification (ResNet, VGG)",
@@ -1351,12 +1353,14 @@ const CARDS = [
                 "icon": "👁️🖼️",
                 "title": "Computer Vision",
                 "subtitle": "AI Domain",
-                "definition": "A field of AI that enables computers to derive meaningful information from visual inputs like images and videos, mimicking human vision capabilities.",
+                "definition": "A field of AI that enables computers to derive meaningful information from visual inputs like images and videos, inferring what an image contains from patterns learned in training.",
                 "characteristics": [
                         "Image recognition and classification",
                         "Object detection and tracking",
                         "Scene understanding",
-                        "Visual feature extraction"
+                        "Visual feature extraction",
+                        "An image is a grid of numbers (pixel values); models infer from patterns in them rather than understanding what they see",
+                        "Reading text from a scanned page (OCR) is a vision step that feeds language processing"
                 ],
                 "examples": [
                         "Facial recognition systems",
@@ -1364,6 +1368,28 @@ const CARDS = [
                         "Medical image analysis",
                         "Quality control in manufacturing",
                         "Mapping poverty from satellite imagery where survey data is scarce (Jean et al., 2016)"
+                ]
+        },
+        {
+                "theme": "vision",
+                "themeColor": "linear-gradient(135deg, #38ef7d 0%, #11998e 100%)",
+                "themeName": "Vision & Media AI",
+                "icon": "🐾🖼️",
+                "title": "Image Classification",
+                "subtitle": "One Label for the Whole Picture",
+                "definition": "The computer-vision task of assigning one label (or a few) to a whole image from a fixed set of classes. It answers \"what is this a picture of?\", not where things are (object detection) or which pixels belong to what (segmentation).",
+                "characteristics": [
+                        "Outputs a score per class, usually via softmax, and picks the highest",
+                        "Needs labelled examples of every class",
+                        "Transfer learning lets small datasets work by building on a pre-trained network",
+                        "Must always choose a known class unless a reject option is designed in (see Open-Set Recognition)",
+                        "Evaluated with accuracy, per-class precision and recall, and a confusion matrix"
+                ],
+                "examples": [
+                        "AlexNet (Krizhevsky, Sutskever & Hinton, 2012): won ILSVRC-2012 with a 15.3% top-5 error rate, against 26.2% for the runner-up",
+                        "Google Teachable Machine: training an image classifier in the browser",
+                        "Sorting product photos into categories",
+                        "Medical image triage, with a clinician making the decision"
                 ]
         },
         {
@@ -1378,13 +1404,16 @@ const CARDS = [
                         "Combines classification and localization",
                         "Outputs bounding boxes and class labels",
                         "Real-time variants exist",
-                        "Handles multiple objects per image"
+                        "Handles multiple objects per image",
+                        "A score threshold decides which boxes are drawn: below it the detector shows nothing, unlike a classifier that must always choose",
+                        "Its vocabulary is fixed by its training classes (e.g. the 80 detection categories of the COCO benchmark); anything else is ignored or given the nearest label"
                 ],
                 "examples": [
                         "YOLO (You Only Look Once)",
                         "R-CNN family (Fast R-CNN, Faster R-CNN)",
                         "Self-driving car perception",
-                        "Retail inventory tracking"
+                        "Retail inventory tracking",
+                        "A label list out of step with the model's class numbers makes every box show the wrong name: test the code around the model, not only the model"
                 ]
         },
         {
@@ -1406,6 +1435,28 @@ const CARDS = [
                         "Mask R-CNN (instance segmentation)",
                         "Autonomous driving (road scene)",
                         "Background removal tools"
+                ]
+        },
+        {
+                "theme": "vision",
+                "themeColor": "linear-gradient(135deg, #38ef7d 0%, #11998e 100%)",
+                "themeName": "Vision & Media AI",
+                "icon": "📄🔠",
+                "title": "Optical Character Recognition (OCR)",
+                "subtitle": "Turning Pictures of Text into Text",
+                "definition": "Converting images of printed or handwritten text (scans, photos, PDFs without a text layer) into machine-readable characters. It is a vision step that sits in front of language processing: an error in recognition becomes an error in everything downstream.",
+                "characteristics": [
+                        "A scanned PDF is an image to a computer, so text extraction alone returns nothing",
+                        "Accuracy falls with poor scans, handwriting, unusual fonts, tables and complex layouts",
+                        "Modern systems detect text regions, then recognise characters with neural networks",
+                        "Errors propagate: a misread character becomes an error in everything downstream",
+                        "Using a hosted OCR service sends documents to another processor"
+                ],
+                "examples": [
+                        "Tesseract, the widely used open-source OCR engine",
+                        "Digitising archives and invoices",
+                        "Number-plate recognition",
+                        "Vision-language models that read page images directly"
                 ]
         },
         {
@@ -1861,6 +1912,28 @@ const CARDS = [
                 "theme": "training",
                 "themeColor": "linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%)",
                 "themeName": "Data & Training",
+                "icon": "🐺❄️",
+                "title": "Shortcut Learning",
+                "subtitle": "Right Answer, Wrong Reason",
+                "definition": "When a model learns an easy feature that happens to go with the right answer in its training data (a background, a watermark, a hospital's scanner) instead of the feature that actually matters. It scores well on test data that shares the shortcut, then fails when the shortcut disappears.",
+                "characteristics": [
+                        "Spurious correlation: the shortcut predicts the label in training data but not in the world",
+                        "High test scores can hide it if the test set shares the shortcut",
+                        "Explanation tools such as saliency maps and LIME can expose what the model is really using",
+                        "Defences: vary irrelevant features in training data, build test cases that break the shortcut, and test on data from new settings",
+                        "Related to distribution shift and label bias"
+                ],
+                "examples": [
+                        "Geirhos et al. (2020): named and surveyed shortcut learning in deep neural networks",
+                        "Ribeiro, Singh & Guestrin (2016): a deliberately biased husky-vs-wolf classifier relied on snow in the background, which LIME exposed",
+                        "Zech et al. (2018): pneumonia models performed worse at unseen hospitals, and a CNN could tell which hospital an X-ray came from almost perfectly",
+                        "A webcam classifier learning the user's hand rather than the object being held"
+                ]
+        },
+        {
+                "theme": "training",
+                "themeColor": "linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%)",
+                "themeName": "Data & Training",
                 "icon": "🔐🤝",
                 "title": "Privacy-Preserving ML",
                 "subtitle": "Learning From Data Without Exposing It",
@@ -1938,7 +2011,7 @@ const CARDS = [
                         "ReLU: most common, avoids vanishing gradients",
                         "Sigmoid: outputs 0-1, used in binary classification",
                         "Tanh: outputs -1 to 1, zero-centered",
-                        "Softmax: used for multi-class output layers"
+                        "Softmax: turns scores into shares that sum to 100% across the known classes, so the model always picks one, even for an input from none of them"
                 ],
                 "examples": [
                         "ReLU in hidden layers of CNNs",
@@ -2417,6 +2490,28 @@ const CARDS = [
                 "theme": "optimization",
                 "themeColor": "linear-gradient(135deg, #20E2D7 0%, #F9FEA5 100%)",
                 "themeName": "Optimization & Deployment",
+                "icon": "🚪❓",
+                "title": "Open-Set Recognition",
+                "subtitle": "What the Model Has Never Seen",
+                "definition": "The problem of a model meeting an input from none of the classes it was trained on. A standard classifier assumes every input belongs to a known class, so it assigns the nearest one, often with high confidence. Open-set methods aim to recognise \"none of these\" and reject or route the case instead.",
+                "characteristics": [
+                        "The closed-set assumption: standard classifiers assume every input belongs to a training class",
+                        "A \"background\" or \"other\" class is still a class, and only covers what it was trained on",
+                        "Softmax confidence is a poor signal of novelty: unfamiliar inputs can score near 100%",
+                        "Remedies: explicit reject outcomes, novelty or out-of-distribution detection, one-class models, and routing unplaceable cases to a person",
+                        "Test with objects from outside every class before deployment"
+                ],
+                "examples": [
+                        "Scheirer et al. (2013): formalised open-set recognition, where classes unseen in training appear at test time",
+                        "A mug-and-pen classifier labelling a banana \"mug\" at 100% confidence",
+                        "A wildlife camera classifying a new species as the nearest known one",
+                        "A document classifier forcing an unfamiliar form into an existing category"
+                ]
+        },
+        {
+                "theme": "optimization",
+                "themeColor": "linear-gradient(135deg, #20E2D7 0%, #F9FEA5 100%)",
+                "themeName": "Optimization & Deployment",
                 "icon": "📦⚡",
                 "title": "Model Compression",
                 "subtitle": "Optimizing for Deployment",
@@ -2508,13 +2603,14 @@ const CARDS = [
                 "themeName": "Advanced Techniques",
                 "icon": "🎯🔧",
                 "title": "Fine-tuning",
-                "subtitle": "Transfer Learning",
+                "subtitle": "One Route to Transfer Learning",
                 "definition": "The process of taking a pre-trained model and further training it on a specific task or domain, adapting its learned knowledge to new specialized applications.",
                 "characteristics": [
                         "Starts with pre-trained model",
                         "Requires less data than training from scratch",
                         "Task-specific adaptation",
-                        "Faster than full training"
+                        "Faster than full training",
+                        "Fine-tuning changes the model's weights; prompting and retrieval adapt behaviour without changing them"
                 ],
                 "examples": [
                         "Fine-tuning BERT for sentiment analysis",
@@ -2679,6 +2775,29 @@ const CARDS = [
                 "theme": "advanced",
                 "themeColor": "linear-gradient(135deg, #C471F5 0%, #FA71CD 100%)",
                 "themeName": "Advanced Techniques",
+                "icon": "🌡️📏",
+                "title": "Confidence vs Accuracy (Calibration)",
+                "subtitle": "A Sure Answer Isn't a Right One",
+                "definition": "A model's confidence is the score it gives one prediction; accuracy is how often its predictions are right, measured over many cases against known answers. A model is well calibrated when its confidence matches its accuracy (of predictions made at 80%, about 80% are right). Modern neural networks are often overconfident, so a high score alone shouldn't be trusted as evidence of correctness.",
+                "characteristics": [
+                        "Confidence is a score for one prediction; accuracy is measured over many cases against known answers",
+                        "Well calibrated: of predictions made at 80% confidence, about 80% are right",
+                        "Checked with reliability diagrams and expected calibration error (ECE)",
+                        "Temperature scaling adjusts scores after training to improve calibration",
+                        "A confidence threshold filters uncertain answers but can't catch confident wrong ones",
+                        "Language models with no visible score can still sound certain"
+                ],
+                "examples": [
+                        "Guo et al. (2017): modern neural networks are often poorly calibrated, and temperature scaling is a simple, effective fix",
+                        "A classifier 100% \"confident\" that a banana is a mug",
+                        "Weather forecasts as the classic illustration: of days given a 70% chance of rain, about 70% should be wet",
+                        "Screening tools, where a confident miss is the costliest error"
+                ]
+        },
+        {
+                "theme": "advanced",
+                "themeColor": "linear-gradient(135deg, #C471F5 0%, #FA71CD 100%)",
+                "themeName": "Advanced Techniques",
                 "icon": "🔄📚",
                 "title": "Transfer Learning",
                 "subtitle": "Leveraging Pre-trained Knowledge",
@@ -2688,14 +2807,16 @@ const CARDS = [
                         "Significantly reduces training time and data requirements",
                         "Works best when source and target tasks are related",
                         "Can freeze early layers and fine-tune later layers",
-                        "Core principle behind modern AI development"
+                        "Core principle behind modern AI development",
+                        "Three ways to adapt a pre-trained model: retrain only the final layer; fine-tune some or all weights; or adapt at inference with prompts and supplied documents, with no training"
                 ],
                 "examples": [
                         "Using ImageNet pre-trained CNNs for medical imaging",
                         "Fine-tuning BERT for sentiment analysis",
                         "Adapting GPT for domain-specific text generation",
                         "Transfer from synthetic to real-world data",
-                        "Cross-lingual transfer in NLP"
+                        "Cross-lingual transfer in NLP",
+                        "Teachable Machine (Carney et al., 2020): builds on a pre-trained MobileNet, so a small set of examples per class can work"
                 ]
         },
         {
@@ -3049,7 +3170,8 @@ const CARDS = [
                         "Medical diagnosis explanation for specific patients",
                         "Image classification decision factors",
                         "Text classification rationale",
-                        "Individual molecule property predictions"
+                        "Individual molecule property predictions",
+                        "Husky vs wolf (Ribeiro, Singh & Guestrin, 2016): LIME showed a deliberately biased classifier was using snow in the background, not the animal (see Shortcut Learning)"
                 ]
         },
         {
@@ -3144,7 +3266,8 @@ const CARDS = [
                         "OpenAI API powering third-party applications (ChatGPT plugins, copilots)",
                         "Google Vision API for image classification in enterprise apps",
                         "HuggingFace Inference API for open-source model serving",
-                        "NICE potential future API access to HTA evidence synthesis tools"
+                        "NICE potential future API access to HTA evidence synthesis tools",
+                        "Hosted models are retired on published schedules (Anthropic gives at least 60 days' notice): record each model's retirement date and re-test before migrating"
                 ]
         },
         {
@@ -3505,8 +3628,10 @@ const CARDS = [
                         "Divides images into fixed-size patches (e.g., 16×16 pixels)",
                         "Treats image patches as tokens (like words in NLP)",
                         "Uses self-attention to capture relationships between patches",
-                        "Requires large datasets or pre-training for best performance",
-                        "Scales effectively with model and data size"
+                        "Trained on mid-sized data such as ImageNet alone, ViTs trail comparable CNNs by a few points; with very large pre-training they match or beat them (Dosovitskiy et al., 2021)",
+                        "Scales effectively with model and data size",
+                        "Locality is learned, not built in: some heads attend locally in early layers while others already span the whole image, and attention widens with depth",
+                        "Patches keep the sequence short: attention over every pixel would cost the square of the pixel count"
                 ],
                 "examples": [
                         "ViT (original Vision Transformer)",
@@ -3971,14 +4096,16 @@ const CARDS = [
                         "Worse under time pressure, high workload, and when the system appears confident",
                         "Research suggests people may follow algorithmic advice more readily when it confirms their existing expectations",
                         "The link to bias: algorithmic bias is what a rubber-stamping reviewer fails to catch",
-                        "Alert fatigue: when most alerts are false alarms, reviewers start dismissing them, including the real ones"
+                        "Alert fatigue: when most alerts are false alarms, reviewers start dismissing them, including the real ones",
+                        "Watch how often outputs are accepted unchanged, and how fast: a rising rate can mean rubber-stamping, not a better system"
                 ],
                 "examples": [
                         "Skitka, Mosier & Burdick (1999): the classic studies of commission and omission errors",
                         "Parasuraman & Manzey (2010): the review linking complacency and automation bias",
                         "Pilots and drivers over-trusting autopilot and navigation systems",
                         "Clinicians accepting an AI measurement or flag without an independent check",
-                        "Officials approving algorithmically flagged cases at volume: oversight in name only"
+                        "Officials approving algorithmically flagged cases at volume: oversight in name only",
+                        "Seeded checks: airport baggage screening projects fictional threat images onto real X-rays to keep screeners alert and measure what they miss"
                 ]
         },
         {
@@ -4475,7 +4602,9 @@ const CARDS = [
 
         // Lowercase, and treat hyphens and dashes as spaces ("TF-IDF" -> "tf idf")
         function normalise(s) {
-            return s.toLowerCase().replace(/[-‐-―\/]/g, ' ');
+            return s.toLowerCase().replace(/[-‐-―\/]/g, ' ')
+                // UK and US spellings match: summarisation = summarization, optimiser = optimizer
+                .replace(/is(ation|ations|ing|er|ers|ed|e|es)\b/g, 'iz$1');
         }
 
         // Light suffix stripping for loose matching ("classifier", "classification" -> "classif")
@@ -4541,7 +4670,7 @@ const CARDS = [
             const shown = query.trim();
             if (results.length > 0) {
                 state.filteredCards = results;
-                highlightRegex = new RegExp('(' + [...used].sort((a, b) => b.length - a.length).map(escapeRegExp).join('|') + ')', 'gi');
+                highlightRegex = new RegExp('(' + [...used].sort((a, b) => b.length - a.length).map(t => escapeRegExp(t).replace(/iz/g, 'i[sz]')).join('|') + ')', 'gi');
                 searchResultsInfo.textContent = loose
                     ? `No exact match for "${shown}", showing ${results.length} close match${results.length === 1 ? '' : 'es'}`
                     : `Found ${results.length} card${results.length === 1 ? '' : 's'} matching "${shown}"`;
